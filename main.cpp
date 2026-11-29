@@ -22,6 +22,7 @@ int measure;
 int score = 0;
 
 string playerName;
+string quit;
 
 void drawBanner() {
 
@@ -217,7 +218,7 @@ int main() {
 
   clearDisp();
   drawBanner();
-  // theBeginning();
+  theBeginning();
   clearDisp();
   drawRakyat();
 
@@ -269,7 +270,8 @@ int main() {
     cin.get();
 
     cout << "BREW TIME! ! !\n";
-    cout << "POTIONS NEEDED : " << townsfolkRequests[randReq].potionName;
+    cout << "POTIONS NEEDED : " << townsfolkRequests[randReq].potionName
+         << "\n";
     cout << "Alright! We require " << recipe[randCols0] << ", "
          << recipe[randCols1] << ", " << recipe[randCols2];
 
@@ -303,18 +305,36 @@ int main() {
     };
 
     if (score == 300) {
-      cout << "goodjob!!!";
+      drawRakyat();
+      cout << "Eleanor : Most wondrous, Master Alchemist! Thou hast my "
+              "gratitude for thine aid. \n";
     } else if (score == 200) {
-      cout << "welldone";
+      drawRakyat();
+      cout << "Eleanor : Fret not, Master Alchemist. Thou hast done thy best. "
+              "\n";
     } else if (score == 100) {
-      cout << "bastard";
+      drawRakyat();
+      cout << "Eleanor : Think nothing of it, Good Alchemist. Thou didst try "
+              "thine utmost. \n";
     } else {
-      cout << "f off";
+      drawRakyat();
+      cout << "Eleanor : No matter, Alchemist. Thou gavest it a noble try. \n";
     }
-    clearDisp();
   }
 
-  cout << score;
+  cout << "\n \nEleanor : Shall we try again on the morrow, Master "
+          "Alchemist?\n";
+  cout << "do you want to continue? [y/n]...";
+
+  cin >> quit;
+
+  if (quit == "y" || quit == "Y" || quit == "yes" || quit == "Yes" ||
+      quit == "YES") {
+    main();
+  } else if (quit == "n" || quit == "no" || quit == "N" || quit == "No" ||
+             quit == "NO") {
+    return 0;
+  };
 
   return 0;
 }
