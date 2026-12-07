@@ -11,6 +11,7 @@ using namespace std;
 const string RED = "\033[31m";
 const string BLUE = "\033[34m";
 const string RESET = "\033[0m";
+const string GREEN = "\033[32m";
 
 const int totalReq = 8;
 const int totaltownsfolk = 12;
@@ -22,7 +23,7 @@ int measure;
 int score = 0;
 
 string playerName;
-string quit;
+string repeat;
 
 void drawBanner() {
 
@@ -218,7 +219,7 @@ int main() {
 
   clearDisp();
   drawBanner();
-  theBeginning();
+  // theBeginning();
   clearDisp();
   drawRakyat();
 
@@ -237,72 +238,89 @@ int main() {
   drawRakyat();
   cout << "Eleanor : Splendid! " << playerName
        << ". Now, thy duty is to brew potions and mend the townsfolk. \n";
-  cout << "Press enter to start. . . ";
+  cout << "Press enter to continue. . . ";
   cin.get();
   cin.get();
 
-  clearDisp();
+  bool playAgain = true;
+  while (playAgain) {
+    clearDisp();
+    score = 0;
 
-  for (int dailyPatient = 1; dailyPatient <= 3; dailyPatient++) {
-
-    int randReq = rand() % totalReq;
-    int randName = rand() % totaltownsfolk;
-    int randRecipe = rand() % totalRow;
-    int randYep = rand() % alchemistYep;
-    int randCols0 = rand() % totalCols;
-    int randCols1 = rand() % totalCols;
-    int randCols2 = rand() % totalCols;
-    int input0 = 0;
-    int input1 = 0;
-    int input2 = 0;
-    int targetMl = potionsRecipe[randRecipe].mililiter;
-
-    drawBanner();
-
-    cout << "Name : " << townsfolkName[randName] << "\n";
-    cout << "Ailment : " << townsfolkRequests[randReq].ailment << "\n";
-    cout << "Dialogue : " << townsfolkRequests[randReq].townsfolkDialogue
-         << "\n";
-    cout << "Potions : " << townsfolkRequests[randReq].potionName << "\n \n \n";
-    cout << playerName << " : " << alchemistDial[randYep] << "\n";
-    cout << playerName << " : " << alchemistStart[randYep] << "\n";
-    cout << "Press enter to continue. . . \n \n";
+    cout << "Ready to tend the townsfolk, " << playerName << "?\n";
+    cout << "Press enter to begin the day. . . ";
     cin.get();
 
-    cout << "BREW TIME! ! !\n";
-    cout << "POTIONS NEEDED : " << townsfolkRequests[randReq].potionName
-         << "\n";
-    cout << "Alright! We require " << recipe[randCols0] << ", "
-         << recipe[randCols1] << ", " << recipe[randCols2];
+    for (int dailyPatient = 1; dailyPatient <= 3; dailyPatient++) {
 
-    cout << "in a " << potionsRecipe[randRecipe].mililiter
-         << "ml, with a ratio of ";
-    cout << potionsRecipe[randRecipe].ratioMatrix[0];
-    cout << " : " << potionsRecipe[randRecipe].ratioMatrix[1];
-    cout << " : " << potionsRecipe[randRecipe].ratioMatrix[2];
-    cout << "\nPress Enter to start brewing. . . \n";
-    cin.get();
+      clearDisp();
 
-    // usr in && main logic
+      int randReq = rand() % totalReq;
+      int randName = rand() % totaltownsfolk;
+      int randRecipe = rand() % totalRow;
+      int randYep = rand() % alchemistYep;
+      int randCols0 = rand() % totalCols;
+      int randCols1 = rand() % totalCols;
+      int randCols2 = rand() % totalCols;
+      int input0 = 0;
+      int input1 = 0;
+      int input2 = 0;
+      int targetMl = potionsRecipe[randRecipe].mililiter;
 
-    cout << "Enter Amount of " << recipe[randCols0] << " : ";
-    cin >> input0;
+      drawBanner();
 
-    cout << "Enter Amount of " << recipe[randCols1] << " : ";
-    cin >> input1;
+      cout << "Name : " << townsfolkName[randName] << "\n";
+      cout << "Ailment : " << townsfolkRequests[randReq].ailment << "\n";
+      cout << "Dialogue : " << townsfolkRequests[randReq].townsfolkDialogue
+           << "\n";
+      cout << "Potions : " << townsfolkRequests[randReq].potionName
+           << "\n \n \n";
+      cout << playerName << " : " << alchemistDial[randYep] << "\n";
+      cout << playerName << " : " << alchemistStart[randYep] << "\n";
+      cout << "Press enter to continue. . . \n \n";
+      cin.get();
 
-    cout << "Enter Amount of " << recipe[randCols2] << " : ";
-    cin >> input2;
+      cout << "BREW TIME! ! !\n";
+      cout << "POTIONS NEEDED : " << townsfolkRequests[randReq].potionName
+           << "\n";
+      cout << "Alright! We require " << recipe[randCols0] << ", "
+           << recipe[randCols1] << ", " << recipe[randCols2];
 
-    int tempScore = input0 + input1 + input2;
+      cout << "in a " << potionsRecipe[randRecipe].mililiter
+           << "ml, with a ratio of ";
+      cout << potionsRecipe[randRecipe].ratioMatrix[0];
+      cout << " : " << potionsRecipe[randRecipe].ratioMatrix[1];
+      cout << " : " << potionsRecipe[randRecipe].ratioMatrix[2];
+      cout << "\nPress Enter to start brewing. . . \n";
+      cin.get();
 
-    if (tempScore == targetMl) {
-      score += 100;
-      cout << "\n succes\n";
+      // usr in && main logic
 
-    } else {
-      cout << "\n wrong \n";
-    };
+      cout << "Enter Amount of " << recipe[randCols0] << " : ";
+      cin >> input0;
+
+      cout << "Enter Amount of " << recipe[randCols1] << " : ";
+      cin >> input1;
+
+      cout << "Enter Amount of " << recipe[randCols2] << " : ";
+      cin >> input2;
+      cin.ignore();
+
+      int tempScore = input0 + input1 + input2;
+
+      if (tempScore == targetMl) {
+        score += 100;
+        clearDisp();
+        cout << GREEN << "\n Succes ! ! !\n" << RESET;
+        cout << "Press enter to continue . . .";
+        cin.get();
+      } else {
+        clearDisp();
+        cout << RED << "\n Wrong ! ! ! \n" << RESET;
+        cout << "Press enter to continue . . .";
+        cin.get();
+      };
+    }
 
     if (score == 300) {
       drawRakyat();
@@ -320,21 +338,21 @@ int main() {
       drawRakyat();
       cout << "Eleanor : No matter, Alchemist. Thou gavest it a noble try. \n";
     }
+
+    cout << "\n \nEleanor : Shall we try again on the morrow, Master "
+            "Alchemist?\n";
+    cout << "do you want to continue? [y/n]...";
+
+    cin >> repeat;
+
+    if (!(repeat == "y" || repeat == "Y" || repeat == "yes" ||
+          repeat == "Yes" || repeat == "YES")) {
+      cin.ignore();
+      playAgain = false;
+    } else {
+      playAgain = true;
+    }
   }
-
-  cout << "\n \nEleanor : Shall we try again on the morrow, Master "
-          "Alchemist?\n";
-  cout << "do you want to continue? [y/n]...";
-
-  cin >> quit;
-
-  if (quit == "y" || quit == "Y" || quit == "yes" || quit == "Yes" ||
-      quit == "YES") {
-    main();
-  } else if (quit == "n" || quit == "no" || quit == "N" || quit == "No" ||
-             quit == "NO") {
-    return 0;
-  };
 
   return 0;
 }
